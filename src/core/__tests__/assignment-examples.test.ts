@@ -14,7 +14,7 @@ const catalogueProducts: Product[] = [
 	{
 		id: "BISCUITS",
 		name: "Biscuits",
-		price: 1.20,
+		price: 1.2,
 		categoryId: "Food",
 	},
 	{
@@ -26,19 +26,19 @@ const catalogueProducts: Product[] = [
 	{
 		id: "SHAMPOO_SM",
 		name: "Shampoo (Small)",
-		price: 2.00,
+		price: 2.0,
 		categoryId: "Personal Care",
 	},
 	{
 		id: "SHAMPOO_MD",
 		name: "Shampoo (Medium)",
-		price: 2.50,
+		price: 2.5,
 		categoryId: "Personal Care",
 	},
 	{
 		id: "SHAMPOO_LG",
 		name: "Shampoo (Large)",
-		price: 3.50,
+		price: 3.5,
 		categoryId: "Personal Care",
 	},
 ];
@@ -88,9 +88,7 @@ describe("Assignment Examples", () => {
 			{ productId: "SHAMPOO_SM", quantity: 2 },
 		];
 
-		const promotions = [
-			new CategoryBuyXGetY("Personal Care", 3, 1),
-		];
+		const promotions = [new CategoryBuyXGetY("Personal Care", 3, 1)];
 
 		const result = calculateTotal(catalogueProducts, cartItems, promotions);
 
@@ -100,13 +98,9 @@ describe("Assignment Examples", () => {
 	});
 
 	it("should not allow negative total price", () => {
-		const cartItems: CartItem[] = [
-			{ productId: "BEANS", quantity: 1 },
-		];
+		const cartItems: CartItem[] = [{ productId: "BEANS", quantity: 1 }];
 
-		const promotions = [
-			new PercentageDiscount(["BEANS"], 100),
-		];
+		const promotions = [new PercentageDiscount(["BEANS"], 100)];
 
 		const result = calculateTotal(catalogueProducts, cartItems, promotions);
 

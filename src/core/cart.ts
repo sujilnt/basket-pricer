@@ -44,17 +44,20 @@ export interface Promotion {
 	 * @param cartItems - Array of items in the shopping cart
 	 * @returns The total discount amount to be applied
 	 */
-	applyPromotion(productMap: Map<string, Product>, cartItems: CartItem[]): number;
+	applyPromotion(
+		productMap: Map<string, Product>,
+		cartItems: CartItem[],
+	): number;
 }
 
 /**
  * Calculates the total price for a shopping basket including any applicable promotions
- * 
+ *
  * @param products - Array of available products in the catalog
  * @param cartItems - Array of items in the shopping cart
  * @param promotions - Array of promotions to apply
  * @returns PricingResult containing subtotal, discount, and final total
- * 
+ *
  * @example
  * ```typescript
  * const products = [{ id: "BEANS", name: "Baked Beans", price: 0.99, categoryId: "Food" }];
@@ -71,40 +74,43 @@ export function calculateTotal(
 	const hasProducts = products.length > 0;
 	const hasCartItems = cartItems.length > 0;
 	const hasPromotions = promotions.length > 0;
-	
+
 	let discount = 0;
 
 	if (!hasProducts || !hasCartItems) {
 		return { subTotal: 0, discount: 0, total: 0 };
 	}
-    
+
 	const productMap = new Map(products.map((p) => [p.id, p]));
 	let subTotal = calculateSubTotal(productMap, cartItems);
-	
+
 	if (hasPromotions) {
 		discount = promotions.reduce((total, promotion) => {
-			if (promotion && typeof promotion.applyPromotion === 'function') {
+			if (promotion && typeof promotion.applyPromotion === "function") {
 				return total + promotion.applyPromotion(productMap, cartItems);
 			}
 			return total;
 		}, 0);
 	}
-    
-	return { 
+
+	return {
 		subTotal,
 		discount,
-		total: Math.max(0, subTotal - discount)
+		total: Math.max(0, subTotal - discount),
 	};
 }
 
 /**
  * Calculates the subtotal for cart items before any discounts
- * 
+ *
  * @param productMap - Map of product IDs to Product objects
  * @param cartItems - Array of items in the shopping cart
  * @returns The subtotal amount (sum of price × quantity for all items)
  */
-export function calculateSubTotal(productMap: Map<string, Product>, cartItems: CartItem[]): number {
+export function calculateSubTotal(
+	productMap: Map<string, Product>,
+	cartItems: CartItem[],
+): number {
 	return cartItems.reduce((acc, cartItem) => {
 		const product = productMap.get(cartItem.productId);
 		if (product) {
@@ -113,4 +119,3 @@ export function calculateSubTotal(productMap: Map<string, Product>, cartItems: C
 		return acc;
 	}, 0);
 }
-

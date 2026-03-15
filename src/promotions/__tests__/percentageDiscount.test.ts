@@ -62,13 +62,13 @@ describe("PercentageDiscount", () => {
 
 		const discount = promotion.applyPromotion(productMap, cartItems);
 
-		const expectedDiscount = (0.99 * 10 * 0.15) + (1.2 * 10 * 0.15);
+		const expectedDiscount = 0.99 * 10 * 0.15 + 1.2 * 10 * 0.15;
 		expect(discount).toBeCloseTo(expectedDiscount, 2);
 	});
 
 	it("should throw error for empty product list", () => {
 		expect(() => {
 			new PercentageDiscount([], 20);
-		}).toThrow('At least one product ID must be specified');
+		}).toThrow("At least one product ID must be specified");
 	});
 });

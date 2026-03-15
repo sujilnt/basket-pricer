@@ -43,7 +43,11 @@ const products: Product[] = [
 
 describe("calculateTotal", () => {
 	it("should return 0 when cart is empty", () => {
-		expect(calculateTotal(products, [], [])).toEqual({ subTotal: 0, total: 0, discount: 0 });
+		expect(calculateTotal(products, [], [])).toEqual({
+			subTotal: 0,
+			total: 0,
+			discount: 0,
+		});
 	});
 
 	it("should calculate total for multiple products", () => {
@@ -52,14 +56,18 @@ describe("calculateTotal", () => {
 			{ productId: "BISCUITS", quantity: 3 },
 		];
 		const expected = 0.99 * 2 + 1.2 * 3;
-		expect(calculateTotal(products, cart, [])).toEqual({ subTotal: expected, total: expected, discount: 0 });
+		expect(calculateTotal(products, cart, [])).toEqual({
+			subTotal: expected,
+			total: expected,
+			discount: 0,
+		});
 	});
 
 	it("should apply single promotion", () => {
 		const cart: CartItem[] = [{ productId: "BEANS", quantity: 10 }];
 		const promotion = new PercentageDiscount(["BEANS"], 10);
 		const result = calculateTotal(products, cart, [promotion]);
-		
+
 		expect(result.discount).toBeCloseTo(0.99, 2);
 		expect(result.total).toBeCloseTo(8.91, 2);
 	});
@@ -71,10 +79,10 @@ describe("calculateTotal", () => {
 		];
 		const result = calculateTotal(products, cart, [
 			new PercentageDiscount(["BEANS"], 10),
-			new PercentageDiscount(["SARDINES"], 15)
+			new PercentageDiscount(["SARDINES"], 15),
 		]);
-		
-		const expectedDiscount = (0.99 * 10 * 0.1) + (1.89 * 5 * 0.15);
+
+		const expectedDiscount = 0.99 * 10 * 0.1 + 1.89 * 5 * 0.15;
 		expect(result.discount).toBeCloseTo(expectedDiscount, 2);
 	});
 
@@ -82,7 +90,7 @@ describe("calculateTotal", () => {
 		const cart: CartItem[] = [{ productId: "BEANS", quantity: 1 }];
 		const promotion = new PercentageDiscount(["BEANS"], 100);
 		const result = calculateTotal(products, cart, [promotion]);
-		
+
 		expect(result.total).toBe(0);
 	});
 });
