@@ -1,9 +1,16 @@
 import { type Product, type CartItem } from "@core/cart";
 
+/**
+ * Enumeration of available promotion types
+ */
 export enum PromotionType {
+    /** Percentage-based discount on specific products */
     PERCENTAGE = "PERCENTAGE",
+    /** Fixed amount discount on total purchase */
     FIXED = "FIXED",
+    /** Buy X items, get Y items free on a specific product */
     BUY_X_GET_Y = "BUY_X_GET_Y",
+    /** Buy X items from a category, get Y items free (cheapest in group) */
     CATEGORY_BUY_X_GET_Y = "CATEGORY_BUY_X_GET_Y"
 }
 
@@ -53,3 +60,9 @@ export type PromotionConfig =
     | BuyXGetYPromotionConfig 
     | CategoryBuyXGetYPromotionConfig
     | FixedPromotionConfig;
+
+// Export promotion class implementations
+export { PercentageDiscount } from "./percentageDiscount";
+export { BuyXGetYDiscount } from "./BuyXGetYDiscount";
+export { CategoryBuyXGetY } from "./CategoryBuyXGetY";
+export { FixedPromotion } from "./FixedPromotion";
