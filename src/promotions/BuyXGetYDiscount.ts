@@ -1,5 +1,5 @@
 import { CartItem, Product, Promotion } from "@core/cart";
-import { PromotionType } from "./index";
+import { PromotionType } from "@promotions/index";
 
 /**
  * Buy X Get Y Free promotion

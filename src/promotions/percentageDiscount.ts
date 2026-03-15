@@ -1,5 +1,5 @@
 import { Product, Promotion, CartItem } from "@core/cart";
-import { PromotionType } from "./index";
+import { PromotionType } from "@promotions/index";
 
 /**
  * PercentageDiscount promotion class
