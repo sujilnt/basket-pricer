@@ -1,0 +1,243 @@
+LLM PROMPTS USED FOR SHOPPING BASKET PRICING ASSIGNMENT
+========================================================
+
+Date: March 14–15, 2026
+Assignment: Shopping Basket Pricing Library (Senior Frontend Engineer Interview Task)
+
+This document lists the prompts used with the LLM during development of the
+shopping basket pricing assignment.
+
+The prompts below are compiled from the IDE prompt history and development logs
+generated while working on the assignment. Minor confirmation prompts (e.g. "yes")
+have been omitted where they did not add meaningful technical context.
+
+AI assistance was primarily used for:
+- code review and improvement suggestions
+- validating algorithm correctness
+- debugging configuration issues
+- researching design patterns
+- improving test structure
+- naming suggestions and readability improvements
+- writing documentation and comments
+
+The architecture, promotion logic design, and final implementation decisions
+were designed and implemented manually.
+
+------------------------------------------------------------
+
+PROMPT 1
+Explain what this problem is and help me fix it:
+Expected comma @[c:\projects\shopping pricing basket\package.json:L10]
+
+Context:
+Debugging a JSON syntax error in package.json during project setup.
+
+------------------------------------------------------------
+
+PROMPT 2
+add folder alias promotions , mock
+
+Context:
+Requested configuration for folder aliases for promotions and mock directories
+to improve project structure.
+
+------------------------------------------------------------
+
+PROMPT 3
+could you review my code and suggest some improvement . this is an interview task
+
+Context:
+Initial code review of the shopping basket pricing library implementation.
+
+------------------------------------------------------------
+
+PROMPT 4
+this is a senior role interview
+
+Context:
+Clarified that the assignment is for a senior engineering role and the
+implementation should reflect senior-level engineering practices.
+
+------------------------------------------------------------
+
+PROMPT 5
+expect point 2 can you and fix rest all
+
+Context:
+Requested fixes for issues identified in the code review except for
+Point 2 (CategoryBuyXGetY promotion logic), which required deeper analysis.
+
+------------------------------------------------------------
+
+PROMPT 6
+now let us look into point 2
+
+Context:
+Focused on analyzing and correcting the CategoryBuyXGetY promotion logic
+required by the assignment.
+
+------------------------------------------------------------
+
+PROMPT 7
+make little changes dont rewrite fully
+
+Context:
+Requested minimal targeted modifications instead of rewriting large
+sections of the code.
+
+------------------------------------------------------------
+
+PROMPT 8
+I think you are confused 
+The Supermarket currently has the following offer:
+Buy three, get the cheapest one for free with any of the following:
+Shampoo (Large)
+Shampoo (Medium)
+Shampoo (Small)
+
+Given that the basket contains:
+Shampoo (Large) * 3
+Shampoo (Medium) x 1
+Shampoo (Small) x 2
+
+Result should give:
+sub-total: £17.0
+discount: £5.5
+total: £11.5
+
+The customer has got 1 large and 1 small shampoo for free.
+
+I think its is wrong . it should be 3.50 and 2.00
+
+Context:
+Clarified the correct interpretation of the assignment promotion example
+and verified expected discount logic.
+
+------------------------------------------------------------
+
+PROMPT 9
+can you check the logic now
+
+Context:
+Requested verification of the updated CategoryBuyXGetY algorithm.
+
+------------------------------------------------------------
+
+PROMPT 10
+ok update the tests
+
+Context:
+Requested updating tests to reflect the corrected promotion logic.
+
+------------------------------------------------------------
+
+PROMPT 11
+improve the pattern for tests
+
+Context:
+Requested improvements to test structure and patterns.
+
+------------------------------------------------------------
+
+PROMPT 12
+update the tests for single product calculations without promotions
+
+Context:
+Requested test updates after refactoring the product/cart data model.
+
+------------------------------------------------------------
+
+PROMPT 13
+can make ids name with underscore id
+
+Context:
+Requested product identifiers to follow underscore naming convention.
+
+------------------------------------------------------------
+
+PROMPT 14
+make caps and short if possible
+
+Context:
+Requested uppercase and shorter product ID names for readability.
+
+------------------------------------------------------------
+
+PROMPT 15
+suggest good variable name
+
+Context:
+Requested clearer variable naming suggestions.
+
+------------------------------------------------------------
+
+PROMPT 16
+what design pattern would be suitable for implementing multiple promotion types
+in a shopping cart pricing engine
+
+Context:
+Researching architectural patterns for implementing extensible promotion logic
+(e.g., Buy X Get Y, category promotions).
+
+------------------------------------------------------------
+
+PROMPT 17
+help me write comments and documentation explaining the promotion logic
+and basket pricing calculation flow
+
+Context:
+Requested assistance improving code comments and documentation.
+
+------------------------------------------------------------
+
+PROMPT 18
+can you collect all prompts used since yesterday for interview submission
+
+Context:
+Requested compilation of prompts used during development for submission
+as required by the assignment instructions.
+
+------------------------------------------------------------
+
+PROMPT 19
+could you update the readme.md
+
+Context:
+Requested README update to reflect project structure and documentation.
+
+------------------------------------------------------------
+
+PROMPT 20
+instead of installation because we are not going publish mostly. so you remove
+installation section
+
+Context:
+Removed Installation section from README since this is not a published package.
+
+------------------------------------------------------------
+
+PROMPT 23
+---------
+please review my ARCHITECTURE.md and suggest small improvements.
+
+Do not rewrite the whole document. Only:
+- simplify sections that are too long
+- improve clarity
+- fix wording if needed
+
+Context:
+Requested a quick review of the existing ARCHITECTURE.md file and asked
+for small edits to improve readability and keep the document concise
+for the assignment.
+
+END OF PROMPTS
+
+SUMMARY
+=======
+Total prompts: 23
+Development time: ~2 days (March 14-15, 2026)
+Final test count: 22 tests
+Final line count: ~1,200 lines of production code + tests
+
+AI was used primarily for code review, debugging, and refinement suggestions.
+Core architecture, algorithm design, and implementation were done manually.
