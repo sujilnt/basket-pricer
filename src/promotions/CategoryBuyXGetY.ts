@@ -3,22 +3,39 @@ import { PromotionType } from "./index";
 
 /**
  * Category-based Buy X Get Y promotion
- * Applies discount across all products in a category
- * For each group of buyQuantity items, the cheapest getQuantity items are free
- * Items are sorted descending, then grouped to maximize total discount
  * 
- * Example: Buy 3 shampoos, get cheapest one free
- * - 6 items sorted: [3.50, 3.50, 3.50, 2.50, 2.00, 2.00]
- * - Group 1: [3.50, 3.50, 3.50] → cheapest is 3.50 free
- * - Group 2: [2.50, 2.00, 2.00] → cheapest is 2.00 free
- * - Total discount: 3.50 + 2.00 = 5.50
+ * Applies discount across all products in a category.
+ * For each group of buyQuantity items, the cheapest getQuantity items are free.
+ * Items are sorted by price descending, then grouped to maximize customer benefit.
+ * 
+ * @example
+ * // Buy 3 shampoos, get cheapest one free
+ * const promotion = new CategoryBuyXGetY("Personal Care", 3, 1);
+ * // Cart: 3× Large (£3.50), 1× Medium (£2.50), 2× Small (£2.00)
+ * // Sorted: [3.50, 3.50, 3.50, 2.50, 2.00, 2.00]
+ * // Group 1: [3.50, 3.50, 3.50] → cheapest is £3.50 free
+ * // Group 2: [2.50, 2.00, 2.00] → cheapest is £2.00 free
+ * // Total discount: £5.50
  */
 export class CategoryBuyXGetY implements Promotion {
+    /** Promotion type identifier */
     type: PromotionType.CATEGORY_BUY_X_GET_Y;
+    /** Category ID this promotion applies to */
     categoryId: string;
+    /** Number of items needed to qualify for the promotion */
     buyQuantity: number;
+    /** Number of items that are free per group */
     getQuantity: number;
     
+    /**
+     * Creates a new category-based Buy X Get Y promotion
+     * 
+     * @param categoryId - Category ID this promotion applies to
+     * @param buyQuantity - Number of items needed to qualify (must be > 0)
+     * @param getQuantity - Number of items that are free (must be > 0)
+     * @throws {Error} If buyQuantity or getQuantity is <= 0
+     * @throws {Error} If categoryId is empty
+     */
     constructor(categoryId: string, buyQuantity: number, getQuantity: number) {
         if (buyQuantity <= 0 || getQuantity <= 0) {
             throw new Error('Buy quantity and get quantity must be greater than 0');
@@ -32,6 +49,16 @@ export class CategoryBuyXGetY implements Promotion {
         this.getQuantity = getQuantity;
     }
     
+    /**
+     * Calculates the discount for category-based Buy X Get Y promotion
+     * 
+     * Collects all items from the target category, sorts them by price descending,
+     * divides into groups of buyQuantity, and makes the cheapest item in each group free.
+     * 
+     * @param productMap - Map of product IDs to Product objects
+     * @param cartItems - Array of items in the shopping cart
+     * @returns The total discount amount (sum of free items' values)
+     */
     applyPromotion(productMap: Map<string, Product>, cartItems: CartItem[]): number {
         // Filter cart items to only include items from the target category
         const categoryItems = cartItems.filter(cartItem => {
