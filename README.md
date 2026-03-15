@@ -185,15 +185,6 @@ The library handles the assignment examples correctly:
 - Discount: £5.50 (cheapest items from 2 groups)
 - Total: £11.50
 
-## Design decisions
-
-1. **Separation of Concerns**: Promotions are seperate classes implementing a common interface
-2. **Type Safety**: Strict TypeScript typing throughout to prevent runtime errors
-3. **Immutability**: The basket pricer doesn't modify cart state
-4. **Extensibility**: New promotion types can be added by implementing the `Promotion` interface
-5. **Validation**: Input validation in constructors to prevent invalid promotions
-6. **Precision**: All calculations are accurate to at least 2 decimal places
-
 ## Project structure
 
 ```
